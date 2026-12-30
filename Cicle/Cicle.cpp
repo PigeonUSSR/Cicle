@@ -10,21 +10,20 @@
 using namespace std;
 
 int main() {
-	double vis, HeightE, TubeR, DinamicV, WaterRes, K, RelativeR;
+	double vis, heightE, tubeR, dinamicV, waterRes, K, relativeR;
 	vis = 0.009;
-	HeightE = 1;
-	TubeR = 15;
-	cout << "Enter dinamic speed = "; cin >> DinamicV;
+	cout << "Enter height = "; cin >> heightE;
+	cout << "Enter tube radius = "; cin >> tubeR;
+	cout << "Enter dinamic speed = "; cin >> dinamicV;
 	
-	RelativeR = HeightE / TubeR;
-	K = log10( DinamicV * HeightE / vis );
+	relativeR = heightE / tubeR;
+	K = log10( dinamicV * heightE / vis );
 
 	if (K < 0.55) {
-		WaterRes = pow((1 / (0.7 + 2 * K - 2 * log10(RelativeR))), 2);
+		waterRes = pow((1.0 / (0.7 + 2.0 * K - 2.0 * log10(relativeR))), 2);
 	} else {
-		WaterRes = pow((1 / (1, 18 + 1, 13 * K - 2 * log10(RelativeR))), 2);
+		waterRes = pow((1.0 / (1.18 + 1.13 * K - 2.0 * log10(relativeR))), 2);
 	}
 
-	cout << "The coefficient of resistance to fluid flow in rough pipes at K = " << WaterRes << endl;
-	cout << "The K = " << K;
+	cout << "The coefficient of resistance to fluid flow in rough pipes at K = " << waterRes << endl << "The K = " << K;
 }
